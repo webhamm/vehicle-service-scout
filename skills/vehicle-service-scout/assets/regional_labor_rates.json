@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "notes": "Typical US shop labor rates ($/hr) by regional cost-of-living tier and shop type. Always override with local researched rates when available.",
+  "labor_rates_usd": {
+    "low": {
+      "independent": 105.0,
+      "chain": 115.0,
+      "specialist": 120.0,
+      "dealership": 145.0
+    },
+    "medium": {
+      "independent": 135.0,
+      "chain": 145.0,
+      "specialist": 155.0,
+      "dealership": 185.0
+    },
+    "high": {
+      "independent": 165.0,
+      "chain": 175.0,
+      "specialist": 190.0,
+      "dealership": 225.0
+    },
+    "very_high": {
+      "independent": 195.0,
+      "chain": 205.0,
+      "specialist": 225.0,
+      "dealership": 270.0
+    }
+  },
+  "default_tax_rate_by_tier": {
+    "low": 0.065,
+    "medium": 0.075,
+    "high": 0.088,
+    "very_high": 0.095
+  },
+  "default_diagnostic_fee_by_tier": {
+    "low": 95.0,
+    "medium": 130.0,
+    "high": 160.0,
+    "very_high": 190.0
+  },
+  "high_cost_zip_prefixes": [
+    "01", "02", "06", "07", "08", "10", "11", "20", "22",
+    "80", "90", "91", "92", "94", "95", "97", "98"
+  ],
+  "very_high_cost_zip_prefixes": [
+    "100", "101", "102", "112", "940", "941", "943", "944", "980", "981", "021", "022", "200"
+  ]
+}

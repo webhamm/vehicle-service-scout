@@ -1,0 +1,153 @@
+# Vehicle Service Scout 🔧
+
+An AI **Agent Skill + Local CLI + Interactive HTML Report Generator** that helps you diagnose vehicle issues (or skip straight to scoping for routine maintenance), check free NHTSA open safety recalls, estimate fair baseline repair costs (**parts + labor + shop supplies + environmental fees + tax**), compare **5 local auto shops** (Google Places, shop websites, online reviews, BBB info, distance, and toggleable quote responsiveness), and generate draft-only quote request emails.
+
+Built on the open `SKILL.md` standard with **zero third-party Python dependencies** (Python 3.10+ stdlib only), so it runs cleanly in **Claude Code**, **Gemini (Antigravity & Gemini CLI)**, **OpenClaw**, or standalone from your terminal.
+
+---
+
+## Features
+
+- **Routine Maintenance vs. Diagnostic Triage**: Skips unnecessary questions for routine jobs (oil change, brakes, tires, battery, spark plugs, alignments, fluids) and runs a structured safety-first diagnostic triage when symptoms or OBD-II codes are reported.
+- **Free NHTSA Vehicle Intelligence (`api.nhtsa.gov`)**: Zero-key VIN decoding, **open safety recall checks** (catching free `$0` dealership recall repairs before you pay out-of-pocket), and owner complaint patterns.
+- **Baseline Cost Guestimate Engine**: Built-in catalog of 29 common services with regional hourly labor benchmarks, parts markup, shop supplies caps, environmental/disposal fees (oil, coolant, tires, EPA 609 refrigerant, battery, brake hazardous waste), diagnostic fees, and sales tax — plus automatic sanity checks (`great_deal`, `fair`, `suspiciously_low`, `above_market`, `overpriced`).
+- **Google Places API (New) + Shop Website Enricher**:
+  - Uses `GOOGLE_PLACES_API_KEY` *(optional)* to pull verified local shops, ratings, review counts, recent review snippets, coordinates, phone numbers, hours, and websites — or seamlessly falls back to agent web search if unset.
+  - Politely scans each shop's own website to extract **contact emails**, **quote-form URLs**, **certifications** (ASE / ASE Blue Seal, AAA Approved, NAPA AutoCare, TechNet, RepairPal, Carfax Top-Rated), **warranty terms**, and **published coupons**.
+  - Generates targeted **BBB (`site:bbb.org`)** and secondary review queries (Carfax / RepairPal / Yelp / AAA) for safe agent web search without attempting to bypass anti-bot gates.
+- **Draft-Only RFQ Outreach & Reply Tracking**: Generates copy-paste emails, short web-form snippets, `mailto:` links, and 48-hour follow-ups. Tracks `drafted` → `sent` → `replied` / `no_response` / `public_price` and includes a pasted-reply parser.
+- **Weighted Multi-Factor Scoring & Interactive Dashboard**: Combines Price, Bayesian-smoothed Reviews + Certifications, BBB Trust, Distance, and **toggleable Quote Responsiveness** (`off` / `low` / `medium` / `high`). Outputs both Markdown and a single-file interactive `report.html` with live weight sliders.
+
+---
+
+## Installation
+
+First, clone this repository:
+
+```bash
+git clone https://github.com/webhamm/vehicle-service-scout.git
+cd vehicle-service-scout
+```
+
+> **Tip:** Add `--copy` to any `./install.sh` command below if you want a standalone copy instead of a symlink, or `--dry-run` to preview first. Add `--bin` to also link `vehicle-scout` into `~/.local/bin`.
+
+### 1. Claude Code
+
+Install globally into `~/.claude/skills/vehicle-service-scout` (available in all projects):
+
+```bash
+./install.sh --claude --bin
+```
+
+*(For a single project only, copy `skills/vehicle-service-scout` into `<your-project>/.claude/skills/vehicle-service-scout`.)*
+
+**Use in Claude Code:**
+- Start a session and run `/vehicle-service-scout` or ask naturally, e.g.:
+  > *"Use vehicle-service-scout to compare 5 shops near 47630 for front brakes on my 2020 Toyota Tacoma."*
+
+---
+
+### 2. Gemini (Antigravity & Gemini CLI)
+
+Install globally for both **Gemini CLI** (`~/.gemini/skills/vehicle-service-scout`) and **Antigravity** (`~/.gemini/config/skills/vehicle-service-scout`):
+
+```bash
+./install.sh --gemini --bin
+```
+
+*(Workspace discovery is also pre-configured inside this repository via `.agents/skills/vehicle-service-scout` for Antigravity; for project-local Gemini CLI, copy `skills/vehicle-service-scout` into `.gemini/skills/vehicle-service-scout`.)*
+
+**Use in Gemini / Antigravity:**
+- Invoke `/vehicle-service-scout` or describe your vehicle, ZIP code, and maintenance/symptoms directly in chat.
+
+---
+
+### 3. OpenClaw
+
+Install the self-contained skill bundle into `~/.openclaw/workspace/skills/vehicle-service-scout`:
+
+```bash
+./install.sh --openclaw
+# Or copy instead of symlinking:
+./install.sh --openclaw --copy
+```
+
+**Verify & use in OpenClaw:**
+```bash
+openclaw skills list
+```
+Then trigger it in chat with `/skill vehicle-service-scout` or by asking to compare local auto shops.
+
+---
+
+### 4. Install Everything at Once
+
+Install for Claude Code, Gemini (CLI + Antigravity), OpenClaw, and `~/.local/bin/vehicle-scout`:
+
+```bash
+./install.sh --all
+```
+
+---
+
+## Optional: Google Places API (New) Setup
+
+The skill works out-of-the-box with **zero API keys** (falling back to agent web search), but adding a **Google Places API (New)** key enables instant 1-call local shop discovery with coordinates, ratings, review snippets, phone numbers, hours, and websites.
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/), create or select a project, and link a billing account.
+   - *Pricing note:* Google Maps Platform provides **1,000 free calls/month** on the Text Search (New) Enterprise + Atmosphere tier. Since `discover` uses 1 call per search, normal personal use stays at **$0/month**.
+2. Go to **APIs & Services → Library**, search for **Places API (New)**, and click **Enable**.
+3. Go to **APIs & Services → Credentials → + Create Credentials → API key**.
+4. Click **Edit API key** and restrict it to **only `Places API (New)`**.
+5. Save your key in any of these locations (`scout.py` auto-loads them without overriding exported shell variables):
+   - `~/.vehicle-service-scout/.env` *(recommended — shared across Claude, Gemini, and CLI)*:
+     ```bash
+     mkdir -p ~/.vehicle-service-scout
+     echo 'GOOGLE_PLACES_API_KEY="AIza..."' > ~/.vehicle-service-scout/.env
+     ```
+   - `~/.openclaw/.env` *(for OpenClaw)*
+   - `./.env` *(repo-local, gitignored)*
+
+---
+
+## Standalone Local CLI Example
+
+Requires only Python 3.10+ (standard library only):
+
+```bash
+# 1. Initialize a session (routine or diagnostic)
+vehicle-scout init --year 2020 --make Toyota --model Tacoma --mileage 62000 \
+  --location "47630" --mode routine --catalog-key spark_plugs_v6 \
+  --session-id tacoma-plugs --oem-parts
+
+# 2. Check free NHTSA safety recalls & owner complaint patterns
+vehicle-scout recalls tacoma-plugs
+
+# 3. Compute fair baseline cost (parts + labor + shop supplies + environmental fees + tax)
+vehicle-scout estimate tacoma-plugs --shop-type independent
+
+# 4. Discover 5 local shops (uses GOOGLE_PLACES_API_KEY if set, otherwise outputs search queries)
+vehicle-scout discover tacoma-plugs --limit 5 --save
+
+# 5. Scan shop websites for emails, quote forms, ASE/AAA certs, warranty & get BBB search queries
+vehicle-scout enrich-shops tacoma-plugs --save
+
+# 6. Draft copy-paste RFQ emails, short web forms, & mailto: links
+vehicle-scout draft-rfqs tacoma-plugs --customer-name "Alex"
+
+# 7. Record quotes as replies arrive (or mark non-responders)
+vehicle-scout record-quote tacoma-plugs <shop-id> --total 485 --parts 170 --labor 275 --env-fees 6 --supplies 18 --tax 16 --response-hours 4
+vehicle-scout mark-status tacoma-plugs <silent-shop-id> --status no_response
+
+# 8. Score and generate Markdown + interactive HTML comparison dashboard
+vehicle-scout score tacoma-plugs --profile balanced --responsiveness medium
+vehicle-scout report tacoma-plugs --out-dir ./reports/tacoma-plugs --open
+```
+
+---
+
+## Running Tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```

@@ -1,0 +1,366 @@
+{
+  "catalog_version": "1.0.0",
+  "default_parts_markup_factor": 1.30,
+  "default_shop_supplies_pct": 0.07,
+  "default_shop_supplies_cap_usd": 45.0,
+  "environmental_fee_schedule": {
+    "oil_filter_disposal": {
+      "label": "Used oil & filter disposal fee",
+      "usd": 6.50
+    },
+    "coolant_disposal": {
+      "label": "Antifreeze / coolant hazardous disposal fee",
+      "usd": 12.00
+    },
+    "transmission_fluid_disposal": {
+      "label": "Transmission fluid waste disposal fee",
+      "usd": 12.00
+    },
+    "brake_fluid_cleaner": {
+      "label": "Brake fluid & hazardous waste disposal fee",
+      "usd": 8.00
+    },
+    "tire_disposal_set_4": {
+      "label": "Scrap tire disposal fee (4 tires)",
+      "usd": 16.00
+    },
+    "tire_disposal_pair_2": {
+      "label": "Scrap tire disposal fee (2 tires)",
+      "usd": 8.00
+    },
+    "refrigerant_epa609": {
+      "label": "EPA 609 refrigerant recovery & recycling fee",
+      "usd": 22.00
+    },
+    "battery_core_disposal": {
+      "label": "Lead-acid battery environmental handling fee",
+      "usd": 5.00
+    },
+    "general_hazardous_waste": {
+      "label": "Hazardous waste / environmental compliance fee",
+      "usd": 6.00
+    }
+  },
+  "services": {
+    "oil_change_synthetic": {
+      "title": "Full Synthetic Oil & Filter Change",
+      "category": "routine",
+      "labor_hours": {"low": 0.3, "expected": 0.4, "high": 0.6},
+      "parts_retail_usd": {"low": 32.0, "expected": 42.0, "high": 65.0},
+      "parts_markup_factor": 1.15,
+      "environmental_fees": ["oil_filter_disposal"],
+      "shop_supplies_pct": 0.05,
+      "common_upsells_to_watch": [
+        "Engine oil flush additives (rarely needed on modern engines)",
+        "Overpriced cabin/engine air filter swaps ($90+ vs. $25 DIY)"
+      ],
+      "rfq_specific_questions": [
+        "Does the price include up to 5–6 quarts of OEM-spec full synthetic oil and an OEM-grade filter?",
+        "Are oil disposal and shop fees included in the quoted total?"
+      ]
+    },
+    "tire_rotation_balance": {
+      "title": "Tire Rotation & Wheel Balance",
+      "category": "routine",
+      "labor_hours": {"low": 0.4, "expected": 0.5, "high": 0.8},
+      "parts_retail_usd": {"low": 4.0, "expected": 8.0, "high": 15.0},
+      "parts_markup_factor": 1.10,
+      "environmental_fees": [],
+      "shop_supplies_pct": 0.05,
+      "common_upsells_to_watch": ["Unnecessary nitrogen tire fills"],
+      "rfq_specific_questions": ["Does this include re-balancing all 4 wheels and TPMS reset if needed?"]
+    },
+    "tire_replacement_4": {
+      "title": "4-Tire Replacement (Mount, Balance & Disposal)",
+      "category": "routine",
+      "labor_hours": {"low": 1.0, "expected": 1.2, "high": 1.5},
+      "parts_retail_usd": {"low": 420.0, "expected": 620.0, "high": 980.0},
+      "parts_markup_factor": 1.12,
+      "environmental_fees": ["tire_disposal_set_4"],
+      "shop_supplies_pct": 0.05,
+      "common_upsells_to_watch": ["Road-hazard warranty add-on (check if worth it)", "TPMS sensor full replacement when only rebuild kit needed"],
+      "rfq_specific_questions": [
+        "Which exact tire brand/model and mileage warranty are quoted?",
+        "Does the total include mounting, balancing, valve stems/TPMS kits, and state tire disposal fees?"
+      ]
+    },
+    "wheel_alignment_4": {
+      "title": "Four-Wheel Alignment",
+      "category": "routine",
+      "labor_hours": {"low": 0.8, "expected": 1.0, "high": 1.3},
+      "parts_retail_usd": {"low": 0.0, "expected": 0.0, "high": 20.0},
+      "parts_markup_factor": 1.0,
+      "environmental_fees": [],
+      "shop_supplies_pct": 0.05,
+      "common_upsells_to_watch": ["Camber bolts billed when factory adjustment is sufficient"],
+      "rfq_specific_questions": [
+        "Will you provide a before-and-after alignment printout?",
+        "Is steering angle sensor / ADAS reset included if required?"
+      ]
+    },
+    "brake_pads_front": {
+      "title": "Front Brake Pads Replacement (Pads Only)",
+      "category": "routine",
+      "labor_hours": {"low": 0.8, "expected": 1.0, "high": 1.4},
+      "parts_retail_usd": {"low": 45.0, "expected": 70.0, "high": 115.0},
+      "environmental_fees": ["brake_fluid_cleaner"],
+      "common_upsells_to_watch": ["Pad slapping worn/grooved rotors without measuring thickness"],
+      "rfq_specific_questions": [
+        "Does this include lubricating caliper slide pins and replacing abutment hardware?",
+        "What pad brand/grade (ceramic OEM-equivalent vs. economy) is included?"
+      ]
+    },
+    "brake_pads_rotors_front": {
+      "title": "Front Brake Pads & Rotors Replacement",
+      "category": "routine",
+      "labor_hours": {"low": 1.2, "expected": 1.5, "high": 2.0},
+      "parts_retail_usd": {"low": 140.0, "expected": 210.0, "high": 340.0},
+      "environmental_fees": ["brake_fluid_cleaner"],
+      "common_upsells_to_watch": ["Unnecessary caliper replacement unless piston is seized or leaking"],
+      "rfq_specific_questions": [
+        "Are coated/corrosion-resistant rotors and ceramic pads included?",
+        "Does labor include cleaning hub surfaces and servicing caliper slide pins?"
+      ]
+    },
+    "brake_pads_rotors_rear": {
+      "title": "Rear Brake Pads & Rotors Replacement",
+      "category": "routine",
+      "labor_hours": {"low": 1.2, "expected": 1.6, "high": 2.2},
+      "parts_retail_usd": {"low": 130.0, "expected": 195.0, "high": 320.0},
+      "environmental_fees": ["brake_fluid_cleaner"],
+      "common_upsells_to_watch": ["Extra charge for electronic parking brake (EPB) service mode"],
+      "rfq_specific_questions": [
+        "If equipped with an electronic parking brake (EPB), is scan-tool retraction included?"
+      ]
+    },
+    "brake_pads_rotors_all4": {
+      "title": "Front & Rear Brake Pads & Rotors Replacement",
+      "category": "routine",
+      "labor_hours": {"low": 2.2, "expected": 2.8, "high": 3.6},
+      "parts_retail_usd": {"low": 270.0, "expected": 405.0, "high": 650.0},
+      "environmental_fees": ["brake_fluid_cleaner"],
+      "common_upsells_to_watch": ["Bundling brake fluid flush at inflated standalone labor rate"],
+      "rfq_specific_questions": [
+        "Are both front and rear pads, rotors, and hardware kits OEM-equivalent ceramic/coated?"
+      ]
+    },
+    "brake_fluid_flush": {
+      "title": "Brake Fluid Flush & Bleed",
+      "category": "routine",
+      "labor_hours": {"low": 0.6, "expected": 0.8, "high": 1.1},
+      "parts_retail_usd": {"low": 15.0, "expected": 22.0, "high": 35.0},
+      "environmental_fees": ["brake_fluid_cleaner"],
+      "common_upsells_to_watch": ["Turkey-baster reservoir-only swap instead of full 4-wheel bleed"],
+      "rfq_specific_questions": ["Is this a full 4-wheel brake line bleed with OEM-spec DOT 3/DOT 4 fluid?"]
+    },
+    "battery_replacement": {
+      "title": "12V Battery Replacement & Charging Check",
+      "category": "routine",
+      "labor_hours": {"low": 0.3, "expected": 0.5, "high": 0.8},
+      "parts_retail_usd": {"low": 145.0, "expected": 210.0, "high": 310.0},
+      "parts_markup_factor": 1.15,
+      "environmental_fees": ["battery_core_disposal"],
+      "common_upsells_to_watch": ["Terminal protector spray billed at $25+"],
+      "rfq_specific_questions": [
+        "Is an AGM or standard flooded battery quoted, and what is the free-replacement warranty period?",
+        "Does installation include BMS/battery registration if required for this vehicle?"
+      ]
+    },
+    "coolant_flush": {
+      "title": "Engine Coolant Drain, Flush & Refill",
+      "category": "routine",
+      "labor_hours": {"low": 0.8, "expected": 1.0, "high": 1.4},
+      "parts_retail_usd": {"low": 28.0, "expected": 45.0, "high": 75.0},
+      "environmental_fees": ["coolant_disposal"],
+      "common_upsells_to_watch": ["Universal 'fits-all' coolant instead of OEM-spec chemistry"],
+      "rfq_specific_questions": ["Will you use manufacturer-specified OEM coolant chemistry and pressure-test/bleed air pockets?"]
+    },
+    "transmission_fluid_service": {
+      "title": "Transmission Fluid Drain & Fill Service",
+      "category": "routine",
+      "labor_hours": {"low": 0.8, "expected": 1.2, "high": 1.8},
+      "parts_retail_usd": {"low": 45.0, "expected": 85.0, "high": 160.0},
+      "environmental_fees": ["transmission_fluid_disposal"],
+      "common_upsells_to_watch": ["High-pressure power flush on high-mileage transmissions (drain-and-fill is safer)"],
+      "rfq_specific_questions": [
+        "Is this an OEM-spec fluid drain-and-fill (and pan filter replacement if serviceable)?",
+        "Will you use exact factory-spec ATF/CVT fluid?"
+      ]
+    },
+    "spark_plugs_4cyl": {
+      "title": "Spark Plugs Replacement (4-Cylinder)",
+      "category": "routine",
+      "labor_hours": {"low": 0.6, "expected": 0.9, "high": 1.3},
+      "parts_retail_usd": {"low": 36.0, "expected": 60.0, "high": 95.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Replacing healthy ignition coils preventively without misfire data"],
+      "rfq_specific_questions": ["Are OEM-spec iridium/platinum spark plugs (NGK/Denso/OEM) included?"]
+    },
+    "spark_plugs_v6": {
+      "title": "Spark Plugs Replacement (V6 / Transverse)",
+      "category": "routine",
+      "labor_hours": {"low": 1.8, "expected": 2.6, "high": 3.8},
+      "parts_retail_usd": {"low": 65.0, "expected": 105.0, "high": 170.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Reusing brittle upper intake plenum gaskets"],
+      "rfq_specific_questions": ["Does the quote include replacement upper intake plenum gasket(s) if intake removal is required?"]
+    },
+    "serpentine_belt": {
+      "title": "Serpentine / Drive Belt Replacement",
+      "category": "routine",
+      "labor_hours": {"low": 0.5, "expected": 0.8, "high": 1.2},
+      "parts_retail_usd": {"low": 25.0, "expected": 42.0, "high": 70.0},
+      "environmental_fees": [],
+      "common_upsells_to_watch": ["Replacing tensioner automatically without checking play/noise"],
+      "rfq_specific_questions": ["Will you inspect the belt tensioner and idler pulleys while replacing the belt?"]
+    },
+    "timing_belt_water_pump": {
+      "title": "Timing Belt, Tensioner & Water Pump Kit",
+      "category": "routine",
+      "labor_hours": {"low": 3.5, "expected": 4.8, "high": 6.5},
+      "parts_retail_usd": {"low": 210.0, "expected": 320.0, "high": 500.0},
+      "environmental_fees": ["coolant_disposal"],
+      "common_upsells_to_watch": ["Quoting belt only without tensioner/idlers/water pump (saves little labor now, huge risk later)"],
+      "rfq_specific_questions": [
+        "Does the kit include an OEM/Aisin-grade water pump, hydraulic tensioner, idler pulleys, and fresh OEM coolant?"
+      ]
+    },
+    "diagnostic_inspection": {
+      "title": "1-Hour Diagnostic & Trouble-Code Inspection",
+      "category": "diagnostic",
+      "labor_hours": {"low": 0.8, "expected": 1.0, "high": 1.5},
+      "parts_retail_usd": {"low": 0.0, "expected": 0.0, "high": 0.0},
+      "parts_markup_factor": 1.0,
+      "environmental_fees": [],
+      "shop_supplies_pct": 0.0,
+      "common_upsells_to_watch": ["Charging full diagnostic fee just to read an OBD-II code without circuit/component testing"],
+      "rfq_specific_questions": [
+        "What is your flat diagnostic fee, and is any portion waived or applied toward the repair if I proceed with your shop?"
+      ]
+    },
+    "alternator_replacement": {
+      "title": "Alternator Replacement",
+      "category": "repair",
+      "labor_hours": {"low": 1.3, "expected": 2.0, "high": 3.2},
+      "parts_retail_usd": {"low": 185.0, "expected": 280.0, "high": 460.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Low-grade remanufactured alternator with short warranty"],
+      "rfq_specific_questions": [
+        "Is the quoted alternator OEM/Denso/new or remanufactured, and what is the parts & labor warranty?",
+        "Will you test battery health and charging voltage after installation?"
+      ]
+    },
+    "starter_replacement": {
+      "title": "Starter Motor Replacement",
+      "category": "repair",
+      "labor_hours": {"low": 1.2, "expected": 1.9, "high": 3.2},
+      "parts_retail_usd": {"low": 140.0, "expected": 230.0, "high": 390.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Replacing starter before verifying battery load and starter relay/ground cable"],
+      "rfq_specific_questions": ["Is the quoted starter new OEM-equivalent or remanufactured, and does it include a 24mo/24k+ warranty?"]
+    },
+    "ac_recharge_leak_test": {
+      "title": "A/C Evacuate, Leak Test & Refrigerant Recharge",
+      "category": "repair",
+      "labor_hours": {"low": 0.8, "expected": 1.1, "high": 1.6},
+      "parts_retail_usd": {"low": 35.0, "expected": 65.0, "high": 180.0},
+      "environmental_fees": ["refrigerant_epa609"],
+      "common_upsells_to_watch": ["Recharging a leaking system without UV dye / leak check (note: R-1234yf refrigerant costs significantly more than R-134a)"],
+      "rfq_specific_questions": [
+        "Does this vehicle use R-134a or R-1234yf, and is the refrigerant cost per pound included?",
+        "Does the service include vacuum leak testing and UV dye?"
+      ]
+    },
+    "ac_compressor_replacement": {
+      "title": "A/C Compressor Replacement & System Recharge",
+      "category": "repair",
+      "labor_hours": {"low": 2.5, "expected": 3.5, "high": 5.0},
+      "parts_retail_usd": {"low": 320.0, "expected": 490.0, "high": 820.0},
+      "environmental_fees": ["refrigerant_epa609"],
+      "common_upsells_to_watch": ["Skipping receiver-drier/condenser flush after compressor failure (can void compressor warranty)"],
+      "rfq_specific_questions": [
+        "Does the quote include the receiver-drier/expansion valve, vacuum/recharge, and EPA 609 refrigerant handling?"
+      ]
+    },
+    "wheel_bearing_hub": {
+      "title": "Wheel Bearing & Hub Assembly Replacement (One Wheel)",
+      "category": "repair",
+      "labor_hours": {"low": 1.2, "expected": 1.8, "high": 2.8},
+      "parts_retail_usd": {"low": 85.0, "expected": 145.0, "high": 250.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Press-in vs. bolt-on hub labor differences; check if alignment is actually needed"],
+      "rfq_specific_questions": ["Are you quoting an OEM/Timken/SKF/NTN-grade bearing, and is a post-repair alignment required?"]
+    },
+    "cv_axle_replacement": {
+      "title": "CV Axle / Half-Shaft Replacement (One Side)",
+      "category": "repair",
+      "labor_hours": {"low": 1.2, "expected": 1.8, "high": 2.6},
+      "parts_retail_usd": {"low": 90.0, "expected": 155.0, "high": 320.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Cheap aftermarket axles causing vibration on Honda/Toyota/Subaru (OEM or GKN preferred)"],
+      "rfq_specific_questions": ["Is the quoted CV axle new OEM/reman OEM or aftermarket, and is an alignment recommended after?"]
+    },
+    "struts_shocks_pair": {
+      "title": "Front Struts Replacement (Pair) + Alignment",
+      "category": "repair",
+      "labor_hours": {"low": 2.2, "expected": 3.0, "high": 4.2},
+      "parts_retail_usd": {"low": 240.0, "expected": 380.0, "high": 650.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Not including required wheel alignment in the initial estimate"],
+      "rfq_specific_questions": [
+        "Are quick-strut assemblies or KYB/OEM bare struts with new mounts quoted?",
+        "Is a wheel alignment included in the total?"
+      ]
+    },
+    "thermostat_housing": {
+      "title": "Thermostat Replacement & Coolant Bleed",
+      "category": "repair",
+      "labor_hours": {"low": 1.0, "expected": 1.6, "high": 2.6},
+      "parts_retail_usd": {"low": 35.0, "expected": 75.0, "high": 165.0},
+      "environmental_fees": ["coolant_disposal"],
+      "common_upsells_to_watch": ["Reusing old coolant instead of topping off/flushing with OEM spec"],
+      "rfq_specific_questions": ["Does the quote include an OEM-spec thermostat, gasket/housing, fresh OEM coolant, and bleeding the cooling system?"]
+    },
+    "radiator_replacement": {
+      "title": "Radiator Replacement & Coolant Refill",
+      "category": "repair",
+      "labor_hours": {"low": 2.0, "expected": 2.8, "high": 4.2},
+      "parts_retail_usd": {"low": 150.0, "expected": 250.0, "high": 450.0},
+      "environmental_fees": ["coolant_disposal"],
+      "common_upsells_to_watch": ["Not inspecting aging upper/lower radiator hoses while drained"],
+      "rfq_specific_questions": ["Does this include OEM-equivalent radiator, pressure test, fresh OEM coolant, and coolant disposal?"]
+    },
+    "o2_sensor_replacement": {
+      "title": "Oxygen (O2 / Air-Fuel) Sensor Replacement",
+      "category": "repair",
+      "labor_hours": {"low": 0.6, "expected": 1.0, "high": 1.6},
+      "parts_retail_usd": {"low": 75.0, "expected": 140.0, "high": 250.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Replacing O2 sensor for P0420 without diagnosing catalytic converter or exhaust leak first"],
+      "rfq_specific_questions": ["Are you quoting an OEM/Denso/NTK direct-fit sensor (not universal splice-in)?"]
+    },
+    "catalytic_converter": {
+      "title": "Catalytic Converter Replacement",
+      "category": "repair",
+      "labor_hours": {"low": 1.5, "expected": 2.4, "high": 4.0},
+      "parts_retail_usd": {"low": 480.0, "expected": 950.0, "high": 2100.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Non-CARB-compliant converters in California/NY/CO/etc.; ignoring upstream misfire that killed the cat"],
+      "rfq_specific_questions": [
+        "Is the quoted converter EPA or CARB compliant for my state emissions requirements?",
+        "Are gaskets/hardware included and will you verify upstream O2/fuel trims?"
+      ]
+    },
+    "custom_service": {
+      "title": "Custom Vehicle Service / Repair",
+      "category": "repair",
+      "labor_hours": {"low": 1.0, "expected": 2.0, "high": 3.0},
+      "parts_retail_usd": {"low": 50.0, "expected": 150.0, "high": 300.0},
+      "environmental_fees": ["general_hazardous_waste"],
+      "common_upsells_to_watch": ["Verify all line items (parts brand, labor hours, shop supplies, disposal fees, tax)"],
+      "rfq_specific_questions": [
+        "Please provide an itemized estimate separating parts (OEM vs. aftermarket), labor, shop supplies, environmental/disposal fees, and tax."
+      ]
+    }
+  }
+}

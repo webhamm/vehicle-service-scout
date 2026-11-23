@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vehicle-service-scout"
+version = "1.0.0"
+description = "AI Agent Skill and CLI to diagnose vehicle issues, estimate baseline repair costs, and compare 5 local auto shops."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+vehicle-scout = "vehicle_service_scout.scout:main"
+
+[tool.setuptools]
+package-dir = {"vehicle_service_scout" = "skills/vehicle-service-scout/scripts"}
+packages = ["vehicle_service_scout"]

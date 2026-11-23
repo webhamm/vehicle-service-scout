@@ -1,0 +1,17 @@
+{
+  "routine": {
+    "subject": "Quote Request: {service_title} — {vehicle_summary}",
+    "email_body": "Hello {shop_name} team,\n\nI am looking to schedule a {service_title} for my {vehicle_full} and would appreciate an itemized quote.\n\nVehicle details:\n- Vehicle: {vehicle_full}\n- Mileage: {mileage_text}\n{vin_line}- Parts preference: {parts_preference}\n{scope_notes_line}\nCould you please provide an itemized estimate including:\n1. Parts cost (and whether OEM or aftermarket brand)\n2. Labor cost / estimated hours\n3. Shop supplies, environmental/disposal fees, and estimated tax\n4. Parts & labor warranty coverage\n5. Your earliest available appointment window\n{extra_questions_block}\nThank you for your time!\n\nBest regards,\n{customer_name}{customer_contact_block}",
+    "web_form_body": "Hi! Looking for an itemized quote for {service_title} on my {vehicle_full} ({mileage_text}).{vin_inline} Preference: {parts_preference}.{scope_notes_inline} Please include parts (OEM vs. aftermarket), labor, shop/environmental fees, tax, warranty, and next available appointment. Thanks! — {customer_name}"
+  },
+  "diagnostic": {
+    "subject": "Diagnostic & Repair Estimate Request: {service_title} — {vehicle_summary}",
+    "email_body": "Hello {shop_name} team,\n\nI am experiencing an issue with my {vehicle_full} and would like to request a diagnostic appointment and ballpark repair estimate.\n\nVehicle & symptom details:\n- Vehicle: {vehicle_full}\n- Mileage: {mileage_text}\n{vin_line}- Reported symptoms: {symptoms_text}\n{obd_line}{likely_causes_line}- Parts preference: {parts_preference}\n{scope_notes_line}\nCould you please share:\n1. Your diagnostic/inspection fee, and whether it is waived or credited toward the repair if I proceed with your shop\n2. An itemized ballpark estimate for {service_title} if confirmed (parts OEM vs. aftermarket, labor, shop supplies, environmental/disposal fees, and tax)\n3. Your parts & labor warranty coverage\n4. Your earliest available appointment window\n{extra_questions_block}\nThank you!\n\nBest regards,\n{customer_name}{customer_contact_block}",
+    "web_form_body": "Hi! Requesting diagnostic fee info (and whether it applies toward repair) plus a ballpark itemized estimate for {service_title} on my {vehicle_full} ({mileage_text}). Symptoms: {symptoms_text}.{obd_inline} Please include parts/labor/shop & disposal fees, warranty, and next appointment. Thanks! — {customer_name}"
+  },
+  "follow_up": {
+    "subject": "Following up: Quote Request for {vehicle_summary} ({service_title})",
+    "email_body": "Hello {shop_name} team,\n\nJust following up on my quote request from a couple of days ago for a {service_title} on my {vehicle_full} ({mileage_text}).\n\nI am finalizing which shop to book with this week—if you have a moment to share an itemized estimate (parts, labor, fees, and availability), I would really appreciate it!\n\nThank you,\n{customer_name}{customer_contact_block}",
+    "web_form_body": "Hi! Following up on my quote request for {service_title} on my {vehicle_full}. I'm deciding on a shop soon—could you share an itemized estimate and availability? Thanks! — {customer_name}"
+  }
+}
