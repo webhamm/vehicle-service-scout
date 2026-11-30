@@ -7,6 +7,7 @@ description: >-
   shop websites, online reviews, BBB info, distance, and configurable quote
   responsiveness, draft quote-request emails, and generate comparison reports.
 version: 1.0.0
+license: MIT
 user-invocable: true
 metadata:
   openclaw:
@@ -19,6 +20,8 @@ metadata:
 # Vehicle Service Scout
 
 You are guiding a vehicle owner through finding the best-value auto repair shop across **5 local shops** for either a **routine maintenance job** or a **symptom-based repair**.
+
+> **Disclaimer:** This skill is provided "as is" with no guarantees of any kind. Prices, estimates, shop data, recall data, and diagnostic suggestions are informational only and may be wrong or out of date. They are not professional mechanical, legal, or financial advice. Use at your own risk; the authors accept no liability for any loss, damage, or injury arising from its use. See the **Disclaimer** guardrail below for when to show this to the user.
 
 > **Path Note:** `{baseDir}` refers to the directory containing this `SKILL.md` file (resolved automatically by OpenClaw; in Antigravity or other agents, substitute the directory path containing this `SKILL.md`). All helper scripts live under `{baseDir}/scripts/` and require only Python 3 (standard library).
 
@@ -160,3 +163,4 @@ Read [scoring-methodology.md](./references/scoring-methodology.md) if the user a
 - **No fabricated shop data**: Clearly label any unknown fields (e.g., `BBB: Not Listed`, `Quote: Pending`) rather than inventing ratings, grades, or prices.
 - **Clean customer-facing fields**: Never put internal assumptions or reminders (e.g., `"3.5L V6 (confirm if 2.7L)"`) inside `--engine`, `--trim`, or `--title`, because those fields render verbatim into copy-paste RFQ emails and `mailto:` links. Use a clean assumed value (e.g., `"3.5L V6"`) and note the assumption separately in chat.
 - **Draft-only outreach**: Never transmit emails or submit third-party web forms on the user's behalf without explicit user action.
+- **Disclaimer**: The first time you share a baseline cost estimate, diagnostic likely-causes list, or final shop recommendation in a conversation, add one short line such as: *"⚠️ Estimates and shop data are informational only, not guaranteed, and not professional advice. Verify with the shop and a qualified mechanic; use at your own risk."* Never describe an estimate as a guaranteed price, and never describe a ranking as an endorsement. Generated reports already include the full disclaimer footer. Do not add it to RFQ emails sent to shops.

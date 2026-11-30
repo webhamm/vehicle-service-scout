@@ -7,10 +7,12 @@ import json
 from typing import Any
 
 try:
+    from .disclaimer import DISCLAIMER_POINTS, DISCLAIMER_SHORT
     from .models import Session
     from .rfq_generator import generate_rfq_for_shop
     from .scorer import PROFILE_WEIGHTS, score_session
 except ImportError:
+    from disclaimer import DISCLAIMER_POINTS, DISCLAIMER_SHORT
     from models import Session
     from rfq_generator import generate_rfq_for_shop
     from scorer import PROFILE_WEIGHTS, score_session
@@ -216,6 +218,14 @@ def generate_markdown(
             contact = sh.email or sh.contact_form_url or sh.phone or "Look up contact"
             lines.append(f"- **{sh.name}** (`{sh.quote.status}`) — {contact}")
         lines.append("")
+
+    lines.append("---")
+    lines.append("")
+    lines.append(f"> ⚠️ **{DISCLAIMER_SHORT}**")
+    lines.append(">")
+    for point in DISCLAIMER_POINTS:
+        lines.append(f"> - {point}")
+    lines.append("")
 
     return "\n".join(lines).strip() + "\n"
 
@@ -430,6 +440,7 @@ def generate_html(
   .tag-warn {{ border-color: rgba(245,158,11,.5); color: #fcd34d; background: rgba(245,158,11,.12); }}
   .tag-danger {{ border-color: rgba(239,68,68,.5); color: #fca5a5; background: rgba(239,68,68,.12); }}
   .muted {{ color: var(--muted); }} .small {{ font-size: 0.84rem; }}
+  .disclaimer {{ border-style: dashed; }} .disclaimer ul {{ margin: 6px 0 0; padding-left: 18px; }}
   .rfq-card {{ background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }}
   pre.rfq-body {{ white-space: pre-wrap; background: var(--bg); padding: 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.83rem; overflow-x: auto; }}
   .table-scroll {{ overflow-x: auto; }}
@@ -497,6 +508,11 @@ def generate_html(
     </div>
     <div id="rfqContainer"></div>
   </section>
+
+  <footer class="card disclaimer" role="note" aria-label="Disclaimer">
+    <p class="small"><strong>⚠️ {html.escape(DISCLAIMER_SHORT)}</strong></p>
+    <ul class="small muted">{"".join(f"<li>{html.escape(p)}</li>" for p in DISCLAIMER_POINTS)}</ul>
+  </footer>
 </div>
 
 <script>

@@ -51,6 +51,7 @@ from cost_estimator import (  # noqa: E402
     list_catalog_services,
     load_service_catalog,
 )
+from disclaimer import DISCLAIMER_SHORT  # noqa: E402
 from discovery import discover_shops  # noqa: E402
 from geo import estimate_driving_miles, geocode_query  # noqa: E402
 from models import (  # noqa: E402
@@ -308,6 +309,8 @@ def cmd_estimate(args: argparse.Namespace) -> int:
         f"  => Fair Total Range: ${baseline.total_low_usd:.2f} – ${baseline.total_high_usd:.2f} "
         f"(Expected: ${baseline.total_expected_usd:.2f})"
     )
+    lines.append("")
+    lines.append(f"  ⚠ {DISCLAIMER_SHORT}")
     _emit(asdict(baseline), args.json, "\n".join(lines))
     return 0
 
@@ -690,6 +693,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="vehicle-scout",
         description="Vehicle Service Scout — diagnose issues, estimate baseline repair costs, and compare 5 local auto shops.",
+        epilog=DISCLAIMER_SHORT,
     )
     parser.add_argument("--data-dir", default=None, help="Override session storage directory")
     parser.add_argument("--json", action="store_true", help="Output structured JSON")
