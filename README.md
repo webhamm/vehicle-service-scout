@@ -4,6 +4,9 @@ An AI **Agent Skill + Local CLI + Interactive HTML Report Generator** that helps
 
 Built on the open `SKILL.md` standard with **zero third-party Python dependencies** (Python 3.10+ stdlib only), so it runs cleanly in **Claude Code**, **Gemini (Antigravity & Gemini CLI)**, **OpenClaw**, or standalone from your terminal.
 
+> [!WARNING]
+> **No guarantees. Use at your own risk.** Prices, cost estimates, shop details, ratings, recall data, and diagnostic suggestions are informational only and may be incomplete, outdated, or wrong. This is not professional mechanical, legal, or financial advice. Always verify with the shop and a qualified mechanic. The authors accept no liability for any loss, damage, or injury arising from use. See the full [Disclaimer](#disclaimer).
+
 ---
 
 ## Features
@@ -151,3 +154,26 @@ vehicle-scout report tacoma-plugs --out-dir ./reports/tacoma-plugs --open
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+---
+
+## Disclaimer
+
+**Use at your own risk. No guarantees on prices or anything else. No liability.**
+
+Vehicle Service Scout (the skill, CLI, scripts, data files, and any reports it produces) is provided **"AS IS" and "AS AVAILABLE," without warranty of any kind**, express or implied. That includes, without limitation, any warranty of accuracy, completeness, timeliness, merchantability, fitness for a particular purpose, or non-infringement.
+
+- **Prices are estimates, not quotes.** Baseline costs, labor rates, parts prices, shop supplies, environmental fees, taxes, and labels such as `great_deal`, `fair`, or `overpriced` are rough approximations based on generic benchmarks. Real prices vary by vehicle, region, shop, parts choice, and date. Only a written quote from a shop reflects what you will actually pay.
+- **Not professional advice.** Diagnostic triage, likely causes, DIY pre-checks, and safety red-flag guidance are general information. They do not replace an in-person inspection by a qualified mechanic. If a safety problem is possible (brakes, steering, overheating, fuel leaks, a flashing check-engine light), do not drive the vehicle.
+- **Third-party data may be wrong or stale.** Shop listings, ratings, reviews, BBB information, certifications, warranty terms, coupons, contact details, distances, and NHTSA recall and complaint data come from third parties (Google, shop websites, BBB, NHTSA, and others) and from automated parsing that can misread pages. None of it is independently verified. Confirm recall status with a dealer or at [nhtsa.gov/recalls](https://www.nhtsa.gov/recalls).
+- **No endorsement or affiliation.** Rankings and scores come from a configurable algorithm. They are not a recommendation or endorsement of any business. This project is not affiliated with Google, NHTSA, BBB, any certification body, or any shop it lists.
+- **AI agents can make mistakes.** When run inside an AI assistant, output can contain errors or invented details. Check everything before you rely on it, and review every drafted email before you send it.
+- **You are responsible for your own use.** That covers your decisions and repairs, any API charges and terms of service (including Google Cloud billing), and compliance with the terms of any website you access.
+
+**Limitation of liability.** To the maximum extent permitted by applicable law, the authors and contributors are not liable for any direct, indirect, incidental, special, consequential, or exemplary damages arising out of or related to the use of, or inability to use, this software or its output. This includes vehicle damage, personal injury, financial loss, overpayment, lost time, or lost data, and applies even if the authors were advised such damages were possible. By using Vehicle Service Scout, you accept these terms.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Christopher Hamm.
