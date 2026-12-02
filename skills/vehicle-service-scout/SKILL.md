@@ -27,7 +27,7 @@ You are guiding a vehicle owner through finding the best-value auto repair shop 
 
 ## Optional Environment Variables
 
-- `GOOGLE_PLACES_API_KEY` *(optional)*: Enables automated local shop search, ratings, review snippets, coordinates, phone numbers, and website URLs via Google Places API (New). Without it, the workflow smoothly uses your built-in web search tool. `scout.py` automatically loads `.env` files from `./.env`, `~/.vehicle-service-scout/.env`, and `~/.openclaw/.env` without overriding exported environment variables.
+- `GOOGLE_PLACES_API_KEY` *(optional)*: Enables automated local shop search, ratings, review snippets, coordinates, phone numbers, and website URLs via Google Places API (New). Without it, the workflow smoothly uses your built-in web search tool. `scout.py` automatically loads `.env` files from `./.env`, `~/.vehicle-service-scout/.env`, and `~/.openclaw/.env` without overriding exported environment variables. As written, the scripts are designed to send the key only to the Google Places API endpoint (`places.googleapis.com`) over HTTPS in a request header, and not to log or save it. If the user wants to set up a key, point them to `~/.vehicle-service-scout/.env` so the key stays out of the chat transcript.
 - `VEHICLE_SCOUT_DATA_DIR` *(optional)*: Overrides session storage directory (default `~/.vehicle-service-scout/sessions`).
 
 ---
@@ -157,7 +157,7 @@ Read [scoring-methodology.md](./references/scoring-methodology.md) if the user a
 
 ## Guardrails & Quality Checks
 
-- **Safety first**: Never skip safety warnings for active brake, steering, fuel, overheating, or flashing check-engine issues.
+- **Safety first**: Always include safety warnings for active brake, steering, fuel, overheating, or flashing check-engine issues.
 - **Apples-to-apples comparisons**: Ensure every shop is quoted on the exact same service scope (and call out if a quote omits rotors, shop fees, or diagnostic credit).
 - **Suspiciously low quotes**: If a quote is more than 25% below the baseline low estimate, explicitly warn the user to verify parts quality (OEM vs. economy), labor inclusions, and hidden shop/disposal fees.
 - **No fabricated shop data**: Clearly label any unknown fields (e.g., `BBB: Not Listed`, `Quote: Pending`) rather than inventing ratings, grades, or prices.
