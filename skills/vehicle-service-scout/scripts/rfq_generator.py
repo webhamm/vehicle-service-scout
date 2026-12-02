@@ -152,7 +152,7 @@ _MONEY_PAT = r"\$\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?|[0-9]+(?:\.[0-9]{
 
 
 def _parse_money(raw: str) -> float:
-    return float(raw.replace(",", ""))
+    return float("".join(raw.split(",")))
 
 
 def parse_reply_text(reply_text: str) -> dict[str, Any]:

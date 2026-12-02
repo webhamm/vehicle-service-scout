@@ -1,5 +1,7 @@
 # Vehicle Service Scout 🔧
 
+[![neckbeard report](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fwebhamm%2Fvehicle-service-scout%2FHEAD%2Fdocs%2Fneckbeard-badge.json)](docs/neckbeard-report.md)
+
 An AI **Agent Skill + Local CLI + Interactive HTML Report Generator** that helps you diagnose vehicle issues (or skip straight to scoping for routine maintenance), check free NHTSA open safety recalls, estimate fair baseline repair costs (**parts + labor + shop supplies + environmental fees + tax**), compare **5 local auto shops** (Google Places, shop websites, online reviews, BBB info, distance, and toggleable quote responsiveness), and generate draft-only quote request emails.
 
 Built on the open `SKILL.md` standard with **zero third-party Python dependencies** (Python 3.10+ stdlib only), so it runs cleanly in **Claude Code**, **Gemini (Antigravity & Gemini CLI)**, **OpenClaw**, or standalone from your terminal.
@@ -58,7 +60,7 @@ Install globally for both **Gemini CLI** (`~/.gemini/skills/vehicle-service-scou
 ./install.sh --gemini --bin
 ```
 
-*(Workspace discovery is also pre-configured inside this repository via `.agents/skills/vehicle-service-scout` for Antigravity; for project-local Gemini CLI, copy `skills/vehicle-service-scout` into `.gemini/skills/vehicle-service-scout`.)*
+*(For a single project only, copy `skills/vehicle-service-scout` into `<your-project>/.agents/skills/vehicle-service-scout` for Antigravity, or `<your-project>/.gemini/skills/vehicle-service-scout` for Gemini CLI.)*
 
 **Use in Gemini / Antigravity:**
 - Invoke `/vehicle-service-scout` or describe your vehicle, ZIP code, and maintenance/symptoms directly in chat.
