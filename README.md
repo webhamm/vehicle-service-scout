@@ -115,6 +115,43 @@ The skill works out-of-the-box with **zero API keys** (falling back to agent web
 
 ---
 
+## Privacy & Network Access
+
+This section describes how Vehicle Service Scout is **designed** to handle your data, as the code in this repository is written. It states our intent, not a guarantee. A modified copy of the code, a third-party fork, a compromised dependency or computer, your AI assistant, or another program on your system could behave differently. Review the code yourself if this matters to you, and see the [Disclaimer](#disclaimer).
+
+As written, the tool is designed to run locally on your machine. It has no server of its own, no accounts, no telemetry, and no analytics. It is designed to contact only the public services below, and only when you run the command that needs them.
+
+| Command | Service contacted | What is sent |
+|---|---|---|
+| `init` (unless you pass `--lat`/`--lon` or `--no-geocode`) and `discover` | OpenStreetMap Nominatim (`nominatim.openstreetmap.org`) | The location you entered, such as a ZIP code or city. Results are cached locally so each location is looked up once. |
+| `discover` (only if a Google Places key is set) | Google Places API (`places.googleapis.com`) | Your API key, a search such as *"auto repair mechanic shop Toyota near 47630"*, and approximate coordinates for that location. |
+| `recalls` | NHTSA (`api.nhtsa.gov`) | Vehicle year, make, and model. |
+| `decode-vin` | NHTSA vPIC (`vpic.nhtsa.dot.gov`) | The VIN you provide. |
+| `enrich-shops` | Each listed shop's own website | Normal page requests for the shop's homepage and up to 2 related pages (such as `/contact`), identified as `VehicleServiceScout/1.0`. |
+
+**How your Google Places API key is handled**
+
+- It is optional. Without it, shop discovery falls back to your AI agent's own web search.
+- It is read from the `GOOGLE_PLACES_API_KEY` environment variable or a `.env` file (`./.env` in the folder you run from, `~/.vehicle-service-scout/.env`, or `~/.openclaw/.env`). The loader is written not to override values already set in your environment.
+- The code is written to send it only to the fixed Google endpoint `https://places.googleapis.com/v1/places:searchText`, over HTTPS, in the `X-Goog-Api-Key` request header rather than in a URL.
+- The code is not designed to log, print, or write it to session files or reports, or to send it anywhere else.
+- `.env` is listed in `.gitignore` and `.clawhubignore` so it is left out of commits and the published skill bundle, as long as those files are used as intended.
+- Prefer the `.env` file over the `--google-api-key` flag: a key typed on the command line can end up in your shell history.
+- Restrict the key to **Places API (New)** in Google Cloud Console (step 4 above) to limit what it can be used for if it leaks.
+
+**What the tool is designed to keep on your machine**
+
+- Sessions (vehicle, service, shops, and quotes) are saved as JSON in `~/.vehicle-service-scout/sessions/`, or in `VEHICLE_SCOUT_DATA_DIR` if set.
+- Geocoding results are cached in `~/.vehicle-service-scout/geocode_cache.json`.
+- Reports are written to the `--out-dir` folder you choose (default `./reports`).
+- Quote-request emails are **drafts only**. The tool is not designed to send email or submit web forms. Your name, phone, and email are intended to appear only in the drafts you copy and send yourself.
+
+These files are stored as plain, unencrypted files. Anything else on your computer with access to your user folder, such as backup or sync software, can read them.
+
+When you use the skill inside an AI assistant (Claude Code, Gemini, OpenClaw, and others), the details you share in chat are also handled by that assistant's provider under its own privacy terms.
+
+---
+
 ## Standalone Local CLI Example
 
 Requires only Python 3.10+ (standard library only):

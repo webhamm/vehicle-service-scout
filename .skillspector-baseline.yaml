@@ -1,0 +1,59 @@
+# SkillSpector baseline for skills/vehicle-service-scout
+# Each finding below was reviewed by hand and accepted with the reason given.
+# Fingerprints are exact: editing a flagged file or upgrading SkillSpector
+# re-surfaces the finding until it is reviewed again and this file regenerated.
+#
+#   skillspector scan skills/vehicle-service-scout --no-llm --baseline .skillspector-baseline.yaml
+#   (add --show-suppressed to list the accepted findings)
+#
+# Regenerate (from a clean checkout, so ignored __pycache__ files are not included):
+#   skillspector baseline skills/vehicle-service-scout --no-llm -o .skillspector-baseline.yaml
+#   then restore the reasons below.
+version: 2
+scanner_version: 2.13.7
+rules: []
+fingerprints:
+- hash: sha256:558ca3727d123593ded35d884db940d2095083f0e9d769f904ec9a804462eda0
+  rule_id: AST4
+  file: scripts/scout.py
+  reason: "Reviewed: 'report --open' runs open/xdg-open on the generated local report.html, list form, no shell."
+- hash: sha256:30cb49ead360669748fc5ea6e27c941d27e55adf292eef47b1ffe393549b8935
+  rule_id: TT3
+  file: scripts/discovery.py
+  reason: "Reviewed: as written, GOOGLE_PLACES_API_KEY is sent only in the X-Goog-Api-Key header over HTTPS to the hard-coded Google Places endpoint (PLACES_TEXT_SEARCH_URL), which the API requires. This code does not log or save it."
+- hash: sha256:3a51bdd7e25964484759da512bcf559bbef4a3f8f521bd897111423ee771e724
+  rule_id: LP3
+  file: SKILL.md
+  reason: "Accepted: allowed-tools pre-approves tools in Claude Code rather than limiting them, so it is intentionally not declared; the host's own permission settings decide what runs."
+- hash: sha256:f2c35bf0d785524ba9344f2b9fc26db2457c8fa09c406008c425465f69ad01bc
+  rule_id: E1
+  file: scripts/nhtsa.py
+  reason: "Reviewed: public NHTSA vPIC/recalls/complaints API URLs; as written, the code sends only vehicle year/make/model, or the VIN for decode-vin."
+- hash: sha256:3a1af23802d958b2a4c5efccc6bcc2964261417a2f7163a73e1ebb36e78c1e99
+  rule_id: E1
+  file: scripts/nhtsa.py
+  reason: "Reviewed: public NHTSA vPIC/recalls/complaints API URLs; as written, the code sends only vehicle year/make/model, or the VIN for decode-vin."
+- hash: sha256:6c3df4fda972ccb896f1b1c0a7b7dfbb6e8b33f23456b0823e5acdda0262ce50
+  rule_id: EA2
+  file: assets/service_catalog.json
+  reason: "False positive: text of a draft question for the user to ask a shop, not an instruction to the agent."
+- hash: sha256:1014bb212ad5b2480b1f9d98f56cc88a8d75a71843e012cf624f3b988b8ecf8d
+  rule_id: PE3
+  file: .clawhubignore
+  reason: "False positive: this line EXCLUDES .env from the published skill bundle."
+- hash: sha256:495a84a6bdfa81081c4e7a8bd695333090cbd7dcb2b1818ce8c6587b8c6d74f3
+  rule_id: PE3
+  file: scripts/scout.py
+  reason: "Reviewed: _load_dotenv_files reads the user's own .env (cwd, ~/.vehicle-service-scout, ~/.openclaw) for GOOGLE_PLACES_API_KEY only, without overriding existing env vars."
+- hash: sha256:689481887b98bc441643772b5e3391861af655871b94791ee74f1a4306a9430f
+  rule_id: PE3
+  file: scripts/scout.py
+  reason: "Reviewed: _load_dotenv_files reads the user's own .env (cwd, ~/.vehicle-service-scout, ~/.openclaw) for GOOGLE_PLACES_API_KEY only, without overriding existing env vars."
+- hash: sha256:902ddb65b837b39a3a3ed76b3d70f6ba1a919eb59a9f4d83cc3ec7bf0bd0d73c
+  rule_id: PE3
+  file: scripts/scout.py
+  reason: "Reviewed: _load_dotenv_files reads the user's own .env (cwd, ~/.vehicle-service-scout, ~/.openclaw) for GOOGLE_PLACES_API_KEY only, without overriding existing env vars."
+- hash: sha256:c662bfd334ffe6d5e07a79f82851a70d3751a937becf6e758b0379ca6e6d942b
+  rule_id: PE3
+  file: scripts/scout.py
+  reason: "Reviewed: _load_dotenv_files reads the user's own .env (cwd, ~/.vehicle-service-scout, ~/.openclaw) for GOOGLE_PLACES_API_KEY only, without overriding existing env vars."
